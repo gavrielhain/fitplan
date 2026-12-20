@@ -5,13 +5,13 @@ Living document so a new session can continue the work. Update after every pushe
 ## Plan (milestones)
 1. [x] Minimal app that builds in CI, signed release APK, "latest" GitHub Release, self-updater.
 2. [x] Data model + exercise library (150+ exercises, Hebrew names/cues).
-3. [ ] Onboarding questionnaire (9 steps).
+3. [x] Onboarding questionnaire (9 steps).
 4. [x] Program generator (rule-based, evidence-based) + unit tests.
-5. [ ] Home / program view / exercise swap / regenerate.
-6. [ ] Workout mode (logging, rest timer service + notification, PRs, summary).
-7. [ ] Progress (history, charts, weekly volume, body weight, streaks, weekly report, backup export/import).
-8. [ ] Exercise animations (stick figure) + muscle map.
-9. [ ] Remote config (remote/config.json), guide screen, polish, README.
+5. [x] Home / program view / exercise swap / regenerate.
+6. [x] Workout mode (logging, rest timer service + notification, PRs, summary).
+7. [x] Progress (history, charts, weekly volume, body weight, streaks, weekly report, backup export/import).
+8. [x] Exercise animations (stick figure) + muscle map.
+9. [x] Remote config (remote/config.json), guide screen, polish, README.
 
 ## Tech notes
 - Kotlin 2.1.21, AGP 8.10.1, Gradle 8.14.3 (no wrapper; CI uses gradle/actions/setup-gradle), compileSdk 35, minSdk 26.
