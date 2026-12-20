@@ -1,0 +1,25 @@
+# FitPlan – Progress log
+
+Living document so a new session can continue the work. Update after every pushed sub-step.
+
+## Plan (milestones)
+1. [x] Minimal app that builds in CI, signed release APK, "latest" GitHub Release, self-updater.
+2. [ ] Data model + exercise library (150+ exercises, Hebrew names/cues).
+3. [ ] Onboarding questionnaire (9 steps).
+4. [ ] Program generator (rule-based, evidence-based) + unit tests.
+5. [ ] Home / program view / exercise swap / regenerate.
+6. [ ] Workout mode (logging, rest timer service + notification, PRs, summary).
+7. [ ] Progress (history, charts, weekly volume, body weight, streaks, weekly report, backup export/import).
+8. [ ] Exercise animations (stick figure) + muscle map.
+9. [ ] Remote config (remote/config.json), guide screen, polish, README.
+
+## Tech notes
+- Kotlin 2.1.21, AGP 8.10.1, Gradle 8.14.3 (no wrapper; CI uses gradle/actions/setup-gradle), compileSdk 35, minSdk 26.
+- Package `com.fitplan.app`. Manual DI in `FitPlanApp`.
+- Signing: `app/signing/app.jks`, alias `fitplan`, passwords in `app/build.gradle.kts`.
+- versionCode = GITHUB_RUN_NUMBER. Release tag `latest`, release name "FitPlan build N" (updater parses N).
+- UI is forced RTL in `FitPlanTheme`. Font: Rubik (OFL) in res/font.
+- Local build: Android SDK at /root/android-sdk (local.properties is git-ignored). `gradle assembleRelease`, `gradle testReleaseUnitTest`.
+
+## Log
+- Step 1: project skeleton, theme, icon, animated splash, UpdateManager + dialogs, CI workflow.

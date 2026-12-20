@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <group
+                android:name="lift"
+                android:pivotX="54"
+                android:pivotY="54"
+                android:rotation="-35">
+                <path android:fillColor="#D4FF3A" android:pathData="M36,51.5h36v5h-36z" />
+                <path android:fillColor="#D4FF3A" android:pathData="M36.5,38h5a2,2 0,0 1,2 2v28a2,2 0,0 1,-2 2h-5a2,2 0,0 1,-2 -2v-28a2,2 0,0 1,2 -2z" />
+                <path android:fillColor="#D4FF3A" android:pathData="M29,43h3.5a2,2 0,0 1,2 2v18a2,2 0,0 1,-2 2h-3.5a2,2 0,0 1,-2 -2v-18a2,2 0,0 1,2 -2z" />
+                <path android:fillColor="#D4FF3A" android:pathData="M66.5,38h5a2,2 0,0 1,2 2v28a2,2 0,0 1,-2 2h-5a2,2 0,0 1,-2 -2v-28a2,2 0,0 1,2 -2z" />
+                <path android:fillColor="#D4FF3A" android:pathData="M75.5,43h3.5a2,2 0,0 1,2 2v18a2,2 0,0 1,-2 2h-3.5a2,2 0,0 1,-2 -2v-18a2,2 0,0 1,2 -2z" />
+            </group>
+            <group
+                android:name="spark"
+                android:pivotX="73"
+                android:pivotY="32"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path android:fillColor="#FF6B3D" android:pathData="M73,24l2.2,5.8l5.8,2.2l-5.8,2.2l-2.2,5.8l-2.2,-5.8l-5.8,-2.2l5.8,-2.2z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="lift">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="650"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="rotation"
+                    android:valueFrom="-120"
+                    android:valueTo="-35" />
+                <objectAnimator
+                    android:duration="650"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.3"
+                    android:valueTo="1" />
+                <objectAnimator
+                    android:duration="650"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.3"
+                    android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="spark">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="300"
+                    android:startOffset="550"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0"
+                    android:valueTo="1" />
+                <objectAnimator
+                    android:duration="300"
+                    android:startOffset="550"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0"
+                    android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>
