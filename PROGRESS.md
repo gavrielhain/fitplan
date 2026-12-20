@@ -30,4 +30,7 @@ Living document so a new session can continue the work. Update after every pushe
 
 ### Step 6 — Main screens (not yet wired)
 - Added Today, Program (swap sheet, weekly volume, reasoning), Workout (set editor, rest banner, PR celebration, swap/skip/level-up, warm-up), session summary with confetti, Progress (overview/weekly report/volume bars, per-exercise charts, body weight, history), custom Canvas charts.
-- NEXT: Settings, Guide, AppRoot navigation + bottom bar, replace MainActivity content.
+
+### Step 7 — App wired together
+- Settings (units, backup export/import via SAF, updates, privacy, disclaimer, reset), Guide (9 topics), AppRoot with NavHost + code-drawn bottom bar, MainActivity uses AppRoot (splash kept until data loads; update prompts suppressed during a workout).
+- NEXT: visual verification (screenshot tests), remote/config.json sample, Hebrew README, polish.

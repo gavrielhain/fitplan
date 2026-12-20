@@ -147,6 +147,16 @@ class Repository(private val db: AppDatabase, private val prefs: AppPrefs, priva
     suspend fun addBodyWeight(kg: Double) = dao.insertBodyWeight(BodyWeightEntity(date = System.currentTimeMillis(), kg = kg))
     suspend fun deleteBodyWeight(b: BodyWeightEntity) = dao.deleteBodyWeight(b)
 
+    /** Deletes everything stored locally (history, profile, program). */
+    suspend fun resetAll() {
+        db.runInTransactionSuspend {
+            dao.clearSets(); dao.clearSessions(); dao.clearBodyWeights()
+        }
+        prefs.setActiveWorkoutJson(null)
+        prefs.setProgramJson(null)
+        prefs.setProfileJson(null)
+    }
+
     // ---- Backup ----
     suspend fun exportJson(): String = AppJson.encodeToString(
         Backup.serializer(),

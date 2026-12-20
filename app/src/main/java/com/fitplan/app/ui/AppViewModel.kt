@@ -12,6 +12,7 @@ import com.fitplan.app.model.Program
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -45,6 +46,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         onDone()
     }
 
+    /** Saves edited questionnaire answers and rebuilds the program, keeping the week count. */
+    fun updateAnswers(p: Profile, onDone: () -> Unit) = viewModelScope.launch {
+        repo.regenerate(p, keepStart = true)
+        onDone()
+    }
+
+    fun startWorkout(dayIndex: Int, onStarted: () -> Unit) = viewModelScope.launch {
+        if (repo.dao.activeSession().first() == null) repo.startSession(dayIndex)
+        onStarted()
+    }
+
     fun regenerate(onDone: () -> Unit = {}) = viewModelScope.launch {
         val p = repo.currentProfile() ?: return@launch
         repo.regenerate(p, keepStart = true)
@@ -61,4 +73,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun addBodyWeight(kg: Double) = viewModelScope.launch { repo.addBodyWeight(kg) }
     fun deleteBodyWeight(b: BodyWeightEntity) = viewModelScope.launch { repo.deleteBodyWeight(b) }
     fun deleteSession(id: Long) = viewModelScope.launch { repo.deleteFinishedSession(id) }
+
+    /** Writes a JSON backup to a user-chosen document. */
+    fun exportBackup(uri: android.net.Uri, onResult: (Boolean) -> Unit) = viewModelScope.launch {
+        val ok = runCatching {
+            val text = repo.exportJson()
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                fit.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+            }
+        }.isSuccess
+        onResult(ok)
+    }
+
+    /** Restores a JSON backup (replaces current data). */
+    fun importBackup(uri: android.net.Uri, onResult: (Boolean) -> Unit) = viewModelScope.launch {
+        val ok = runCatching {
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                fit.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
+            }
+            repo.importJson(text)
+        }.getOrDefault(false)
+        onResult(ok)
+    }
+
+    fun resetAll(onDone: () -> Unit) = viewModelScope.launch { repo.resetAll(); onDone() }
 }
