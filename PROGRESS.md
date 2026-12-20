@@ -4,7 +4,7 @@ Living document so a new session can continue the work. Update after every pushe
 
 ## Plan (milestones)
 1. [x] Minimal app that builds in CI, signed release APK, "latest" GitHub Release, self-updater.
-2. [ ] Data model + exercise library (150+ exercises, Hebrew names/cues).
+2. [x] Data model + exercise library (150+ exercises, Hebrew names/cues).
 3. [ ] Onboarding questionnaire (9 steps).
 4. [ ] Program generator (rule-based, evidence-based) + unit tests.
 5. [ ] Home / program view / exercise swap / regenerate.
@@ -23,3 +23,4 @@ Living document so a new session can continue the work. Update after every pushe
 
 ## Log
 - Step 1: project skeleton, theme, icon, animated splash, UpdateManager + dialogs, CI workflow.
+- Step 2: domain model (`model/`), exercise library (`library/`, 196 exercises, Hebrew cues, ladders for bodyweight progressions), LibraryTest.
