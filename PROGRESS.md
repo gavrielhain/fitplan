@@ -6,7 +6,7 @@ Living document so a new session can continue the work. Update after every pushe
 1. [x] Minimal app that builds in CI, signed release APK, "latest" GitHub Release, self-updater.
 2. [x] Data model + exercise library (150+ exercises, Hebrew names/cues).
 3. [ ] Onboarding questionnaire (9 steps).
-4. [ ] Program generator (rule-based, evidence-based) + unit tests.
+4. [x] Program generator (rule-based, evidence-based) + unit tests.
 5. [ ] Home / program view / exercise swap / regenerate.
 6. [ ] Workout mode (logging, rest timer service + notification, PRs, summary).
 7. [ ] Progress (history, charts, weekly volume, body weight, streaks, weekly report, backup export/import).
@@ -24,3 +24,4 @@ Living document so a new session can continue the work. Update after every pushe
 ## Log
 - Step 1: project skeleton, theme, icon, animated splash, UpdateManager + dialogs, CI workflow.
 - Step 2: domain model (`model/`), exercise library (`library/`, 196 exercises, Hebrew cues, ladders for bodyweight progressions), LibraryTest.
+- Step 3: `engine/` – Rules (remote-tunable), TimeModel, ProgramGenerator (templates per day type, exercise selection with ladders/limitations/variety, greedy set allocation with concave utility, time budget, frequency phase, prescription). GeneratorTest checks 750 profile combinations.
