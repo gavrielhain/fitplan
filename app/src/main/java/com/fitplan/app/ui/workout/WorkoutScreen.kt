@@ -34,7 +34,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Text
+import com.fitplan.app.ui.components.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -131,6 +131,7 @@ fun WorkoutScreen(onBack: () -> Unit, onFinished: (Long?) -> Unit, onOpenExercis
         Column(Modifier.fillMaxSize()) {
             TopBar(u.day.title, onBack) {
                 Text(clock(elapsed), color = FP.Cyan, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 8.dp))
+                FPButton("סיום", height = 38.dp, style = BtnStyle.Secondary) { confirmFinish = true }
             }
             Column(Modifier.padding(horizontal = 16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

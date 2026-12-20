@@ -33,4 +33,10 @@ Living document so a new session can continue the work. Update after every pushe
 
 ### Step 7 — App wired together
 - Settings (units, backup export/import via SAF, updates, privacy, disclaimer, reset), Guide (9 topics), AppRoot with NavHost + code-drawn bottom bar, MainActivity uses AppRoot (splash kept until data loads; update prompts suppressed during a workout).
-- NEXT: visual verification (screenshot tests), remote/config.json sample, Hebrew README, polish.
+
+### Step 8 — Visual verification & fixes
+- Robolectric + Roborazzi screenshot test (app/src/test/.../screenshots/ScreensTest.kt), excluded from CI; run locally:
+  `gradle testDebugUnitTest -Pscreenshots --tests '*ScreensTest*'` → PNGs in app/build/shots/.
+- Fixed bidi: numeric expressions (6–10, 45×8, 4+, +2.5%) wrapped in LTR isolates via ui/components/BidiText.kt `Text` wrapper (all screens use it).
+- Finish button in workout top bar; questionnaire infers equipment choices when editing old profiles.
+- NEXT: remote/config.json sample, Hebrew README, final polish.

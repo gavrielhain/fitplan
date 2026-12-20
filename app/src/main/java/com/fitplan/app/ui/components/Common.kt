@@ -10,7 +10,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +31,7 @@ fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable () 
         else androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 16.dp))
         Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f), maxLines = 1)
         actions()
+        androidx.compose.foundation.layout.Spacer(Modifier.padding(end = 12.dp))
     }
 }
 

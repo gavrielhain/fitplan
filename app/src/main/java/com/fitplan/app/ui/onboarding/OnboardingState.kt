@@ -28,7 +28,7 @@ enum class EmphasisOption(val he: String, val icon: String, val groups: Set<Musc
 
 /** Mutable questionnaire answers; converted to a [Profile] at the end. */
 class OnboardingState(initial: Profile?) {
-    var choices by mutableStateOf(initial?.equipmentChoices ?: emptySet())
+    var choices by mutableStateOf(initial?.let { it.equipmentChoices.ifEmpty { inferChoices(it) } } ?: emptySet())
     var maxDb by mutableStateOf(initial?.maxDumbbellKg?.toInt()?.takeIf { it > 0 } ?: 12)
     var days by mutableStateOf(initial?.days ?: listOf(WeekDay.SUN, WeekDay.TUE, WeekDay.THU))
     var minutes by mutableStateOf(initial?.minutes ?: 60)
@@ -108,6 +108,31 @@ class OnboardingState(initial: Profile?) {
     )
 
     companion object {
+        /** Reconstructs questionnaire choices from an equipment set (for profiles saved without them). */
+        fun inferChoices(p: Profile): Set<String> = buildSet {
+            val e = p.equipment
+            val gymLike = Equip.MACHINE in e || Equip.CABLE in e
+            if (gymLike) { add("gym"); return@buildSet }
+            if (Equip.DUMBBELL in e) {
+                add("dumbbells"); if (p.adjustableDumbbells) add("db_adjustable"); if (Equip.BENCH in e) add("db_bench")
+            }
+            val park = Equip.DIP_BARS in e || Equip.LOW_BAR in e
+            if (park) {
+                add("park"); if (Equip.PULLUP_BAR in e) add("park_bar"); if (Equip.DIP_BARS in e) add("park_dips")
+                if (Equip.LOW_BAR in e) add("park_low"); if (Equip.RINGS in e) add("park_rings")
+            } else {
+                add("bodyweight")
+                if (Equip.PULLUP_BAR in e) add("bw_bar")
+                if (Equip.DOOR_FRAME in e) add("bw_door")
+                if (Equip.FURNITURE in e) add("bw_furniture")
+            }
+            if (Equip.BAND in e) add("x_band")
+            if (Equip.KETTLEBELL in e) add("x_kb")
+            if (Equip.WEIGHT_VEST in e) add("x_vest")
+            if (Equip.BARBELL in e) add("x_barbell")
+            if (Equip.RACK in e) add("x_rack")
+        }
+
         /** Spreads N training days across the week so rest days fall between sessions. */
         fun suggestDays(n: Int): List<WeekDay> = when (n) {
             2 -> listOf(WeekDay.SUN, WeekDay.WED)

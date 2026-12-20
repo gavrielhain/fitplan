@@ -60,6 +60,14 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // Screenshot tests (Robolectric) are for local visual checks only: run with -Pscreenshots.
+            if (!project.hasProperty("screenshots")) test.exclude("**/screenshots/**")
+            test.systemProperty("robolectric.graphicsMode", "NATIVE")
+            test.systemProperty("roborazzi.test.record", "true")
+            test.maxHeapSize = "2g"
+        }
     }
 }
 
@@ -95,4 +103,10 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
