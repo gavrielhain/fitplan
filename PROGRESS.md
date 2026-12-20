@@ -39,4 +39,8 @@ Living document so a new session can continue the work. Update after every pushe
   `gradle testDebugUnitTest -Pscreenshots --tests '*ScreensTest*'` → PNGs in app/build/shots/.
 - Fixed bidi: numeric expressions (6–10, 45×8, 4+, +2.5%) wrapped in LTR isolates via ui/components/BidiText.kt `Text` wrapper (all screens use it).
 - Finish button in workout top bar; questionnaire infers equipment choices when editing old profiles.
-- NEXT: remote/config.json sample, Hebrew README, final polish.
+
+### Step 9 — Milestones complete
+- remote/config.json (empty, valid) + remote/README.md + RemoteConfigTest; Hebrew README with install guide; bird-dog animation.
+- CI green; release `latest` = FitPlan build 10.
+- Ideas for later: more motion archetypes for exercises that share a generic motion, per-exercise notes, home-screen widget.
