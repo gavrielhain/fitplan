@@ -27,3 +27,7 @@ Living document so a new session can continue the work. Update after every pushe
 - Step 3: `engine/` – Rules (remote-tunable), TimeModel, ProgramGenerator (templates per day type, exercise selection with ladders/limitations/variety, greedy set allocation with concave utility, time budget, frequency phase, prescription). GeneratorTest checks 750 profile combinations.
 - Step 4: Room DB (`data/db`), Repository (profile/program JSON in DataStore, sessions/sets, PRs, backup export/import), RemoteConfig (remote/config.json), Progression (double progression, deload, ladder level-up, dumbbell cap), Reports (weekly report, streaks, charts series). ProgressionTest.
 - Step 5: onboarding UI (`ui/onboarding`), input components, AppViewModel, rest timer foreground service (`timer/`), code-drawn exercise animations (`anim/`: IK figure, 52 motion archetypes, DrawOps shared with AnimationRenderTest which writes build/anim-preview.svg) and muscle map. NOT yet wired into MainActivity (next: AppRoot navigation + screens).
+
+### Step 6 — Main screens (not yet wired)
+- Added Today, Program (swap sheet, weekly volume, reasoning), Workout (set editor, rest banner, PR celebration, swap/skip/level-up, warm-up), session summary with confetti, Progress (overview/weekly report/volume bars, per-exercise charts, body weight, history), custom Canvas charts.
+- NEXT: Settings, Guide, AppRoot navigation + bottom bar, replace MainActivity content.
