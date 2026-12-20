@@ -228,7 +228,7 @@ internal val armCoreExercises: List<Exercise> = listOf(
         move = "הרם את הרגליים ישרות (או מקופלות) מקבילות לרצפה והחזק. \"חזרה\" = 3 שניות.",
         stress = js(J.WRIST), stretch = 0, failOk = true, score = 5),
     ex("bird_dog", "בירד דוג", "Bird Dog", CORE_STABILITY, ms(ABS, LOWER_BACK), ms(GLUTES),
-        NOEQ, BEG, L.BODYWEIGHT, M.PLANK,
+        NOEQ, BEG, L.BODYWEIGHT, M.BIRD_DOG,
         setup = "עמידת שש (ידיים וברכיים), גב ניטרלי.",
         move = "הושט יד ורגל נגדיות עד קו ישר, עצור 2 שניות, וחזור. החלף צד.",
         uni = true, stretch = 0, failOk = true, score = 3),

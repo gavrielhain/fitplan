@@ -79,7 +79,6 @@ fun ProgramScreen(vm: AppViewModel, onOpenExercise: (String) -> Unit, onEditAnsw
                 AnimatedVisibility(showWhy) {
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         prog.reasoning.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
-                        Text("למדריך המלא ←", color = FP.Volt, modifier = Modifier.padding(top = 4.dp).let { it }, fontWeight = FontWeight.Bold)
                         FPButton("פתח את המדריך", style = BtnStyle.Secondary, height = 44.dp, onClick = onGuide)
                     }
                 }

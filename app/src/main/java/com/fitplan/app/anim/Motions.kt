@@ -236,6 +236,11 @@ internal object Motions {
             p(v(56, 79), -78, v(90, 90), v(89, 90), v(44, 90)),
             loadAt = LoadAt.NONE,
         )
+        Motion.BIRD_DOG -> Spec(
+            p(v(64, 69), -90, v(84, 91), v(85, 91), v(38, 92), v(39, 92), kneeN = 1, elbowN = 0, elbowF = 0),
+            p(v(64, 69), -90, v(84, 91), v(103, 67), v(38, 92), v(10, 64), kneeN = 1, kneeF = 0, elbowN = 0, elbowF = 0),
+            loadAt = LoadAt.NONE,
+        )
         Motion.SIDE_PLANK -> Spec(
             p(v(56, 78), -72, v(90, 90), v(89, 88), v(32, 90), v(34, 46)),
             p(v(56, 74), -70, v(90, 90), v(89, 88), v(32, 90), v(34, 44)),
